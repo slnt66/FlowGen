@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Блок-схемы — прототип</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Блок-схемы <small>прототип</small></h1>
+        <label class="pick">Открыть JSON… <input type="file" id="file" accept=".json,application/json"></label>
+        <p id="status" class="status">Выберите файл, созданный flowgen.</p>
+    </header>
+    <main id="output"></main>
+
+    <!-- Со страницы file:// браузеры не загружают ES-модули, поэтому обычные скрипты по порядку -->
+    <script src="js/layout.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/load.js"></script>
+</body>
+</html>
