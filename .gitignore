@@ -1,0 +1,6 @@
+build/
+*.o
+*.d
+*.exe
+# JSON, созданные flowgen рядом с примерами (эталоны лежат в tests/integration/)
+examples/*.json
