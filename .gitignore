@@ -1,23 +1,8 @@
-# Результаты сборки (make)
+
 build/
 
-# Объектные файлы и программы, собранные вне build/ (например, вручную)
 *.o
 *.a
 *.d
 *.exe
 
-# JSON, созданный flowgen рядом с примерами (flowgen examples/x.c → examples/x.json).
-# Эталоны интеграционных тестов в tests/ сюда не попадают.
-examples/*.json
-
-# Файлы редакторов и системы
-.vscode/
-*.swp
-*~
-.DS_Store
-Thumbs.db
-
-# Локальные материалы разработки
-/build.log
-/docs/claude/
