@@ -91,10 +91,10 @@ node visualizer/tools/flowsvg.js "file.json" --svg --tex
 | `visualizer/platform/` | Адаптеры для Neutralino, браузера с локальным сервером и открытия готового JSON. |
 | `visualizer/tools/` | Локальный сервер разработки и консольный экспортёр `flowsvg.js`. |
 | `app/` | Конфигурация Neutralino и подготовленные ресурсы настольного приложения. |
-| `tests/unit/` | Модульные тесты на C и общие тестовые макросы. |
-| `tests/integration/` | Пары `.c` и `.json` для проверки ядра целиком через командную строку. |
-| `tests/visualizer/` | Тесты визуализатора на JavaScript. |
-| `tests/ir/` | Готовые JSON для проверки визуализатора. |
+| `tests/core/unit/` | Модульные тесты на C и общие тестовые макросы. |
+| `tests/core/integration/` | Пары `.c` и `.json` для проверки ядра целиком через командную строку. |
+| `tests/visualizer/unit/` | Тесты визуализатора на JavaScript. |
+| `tests/visualizer/integration/` | Готовые JSON для проверки визуализатора. |
 | `examples/` | Примеры исходного C-кода, на которых можно попробовать FlowGen. |
 | `Makefile` | Команды сборки, тестирования, запуска и экспорта. |
 | `flowgen.iss` | Сценарий сборки Windows-установщика в Inno Setup. |
