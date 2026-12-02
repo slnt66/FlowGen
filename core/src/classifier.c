@@ -101,16 +101,35 @@ static bool is_whole_call(const Token *a, const Token *b)
     return close == b;
 }
 
+// убираем внешние скобки и простые приведения вроде (int *) и (void)
+static bool is_type_span(const Token *first, const Token *last)
+{
+    bool ok = first < last && first->kind == TOK_IDENT;
+
+    for (const Token *t = first; t < last && ok; t++)
+        ok = t->kind == TOK_IDENT || token_is(t, "*");
+    return ok;
+}
+
 NodeKind classify_statement(const Token *first, const Token *last)
 {
     const Token *end   = statement_end(first, last);
     const Token *right = checked_part(first, end);
     NodeKind     kind  = NODE_PROCESS;
 
+    if (right < end && token_is(right, "("))
+    {
+        const Token *close = closing_paren(right, end);
+
+        if (close != NULL && close < end && is_type_span(right + 1, close))
+            right = close + 1;
+    }
+
     if (right <= end && is_whole_call(right, end))
         kind = in_list(right, IO_FUNCS) ? NODE_IO : NODE_CALL;
     else if (in_list(first, TYPE_WORDS))
         kind = NODE_DECL;
+
     return kind;
 }
 
