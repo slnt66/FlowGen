@@ -7,3 +7,10 @@ build/
 *.exe
 
 temp/
+
+app/bin
+app/dist
+app/resources
+app/flowgen.exe
+
+dist/

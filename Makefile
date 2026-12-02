@@ -167,15 +167,24 @@ app-run: app-files
 app: app-files
 	@rm -rf $(APP_DIR)/dist $(PACKAGE) 2>/dev/null || \
 	    { echo "не удалось удалить прошлую сборку: закройте запущенный Flowgen (и паузу синхронизации OneDrive)"; exit 3; }
-	cd $(APP_DIR) && neu build
-	cp $(FLOWGEN) $(APP_DIR)/dist/Flowgen/     # чтобы и промежуточная сборка neu запускалась
+	@status=0; (cd $(APP_DIR) && neu build) || status=$$?; \
+	if [ "$$status" -ne 0 ]; then \
+	    if [ "$(OS)" = "Windows_NT" ] && [ "$$status" -eq 5 ] && \
+	       [ -s "$(APP_DIR)/dist/Flowgen/Flowgen-win_x64.exe" ] && \
+	       [ -s "$(APP_DIR)/dist/Flowgen/resources.neu" ]; then \
+	        echo "neu build вернул 5, но файлы Windows-пакета созданы; продолжаем упаковку"; \
+	    else \
+	        echo "neu build завершился с кодом $$status" >&2; exit "$$status"; \
+	    fi; \
+	fi
+	cp "$(FLOWGEN)" "$(APP_DIR)/dist/Flowgen/$(notdir $(FLOWGEN))"
 	mkdir -p $(PACKAGE)/visualizer
 	for f in $(APP_DIR)/dist/Flowgen/*; do \
 	    case "$$f" in *-linux_*|*-mac_*) ;; *) cp -r "$$f" $(PACKAGE)/ ;; esac; \
 	done
 	cp $(FLOWGEN) $(PACKAGE)/
 	cp -r $(VIS_PARTS) $(PACKAGE)/visualizer/
-	cp $(APP_DIR)/README.txt "$(PACKAGE)/ПРОЧТИ.txt"
+	cp $(APP_DIR)/README.txt "$(PACKAGE)/README.txt"
 	@if command -v zip >/dev/null 2>&1; then \
 	    rm -f $(PACKAGE).zip; (cd dist && zip -qr flowgen-$(VERSION).zip flowgen-$(VERSION)) && \
 	    echo "готово: $(PACKAGE).zip"; \
@@ -242,6 +251,13 @@ tex-json:
 clean:
 	rm -rf $(BUILD)
 	rm -f examples/*.json examples/*.svg examples/*.tex
+# Очистка Neutralino: (кроме конфигурации и README)
+	rm -rf dist
+	@if [ -d "$(APP_DIR)" ]; then \
+	    find "$(APP_DIR)" -mindepth 1 -maxdepth 1 \
+	        ! -name 'neutralino.config.json' ! -name 'README.txt' ! -name '.gitignore' \
+	        -exec rm -rf -- {} +; \
+	fi
 
 # --- Зависимости от заголовков ---
 -include $(CORE_OBJS:.o=.d) $(MAIN_OBJ:.o=.d) $(TEST_OBJS:.o=.d)
