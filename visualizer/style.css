@@ -673,6 +673,10 @@ button.notice:hover { background: var(--control); }
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 56px; padding: 8px 32px 64px;
 }
+.start-credit {
+    position: relative; flex: none; padding: 0 16px 10px;
+    color: #808080; opacity: .65; font-size: 11px; text-align: right;
+}
 .start-brand { display: flex; align-items: center; gap: 16px; }
 .start-brand svg { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
 .start-name {

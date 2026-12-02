@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="546" viewBox="0 0 564 546" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" font-size="13">
+<rect class="flow-background" width="564" height="546" fill="#ffffff"/>
+<g class="flow-edges" fill="none" stroke="#3a3a36" stroke-width="1.4">
+<polyline points="282,56 282,82"/>
+<polyline points="282,122 282,148"/>
+<polyline points="282,192 282,218"/>
+<polyline points="402,246 422,246 422,300"/>
+<polyline points="422,340 422,366 282,366"/>
+<polyline points="162,246 142,246 142,366 282,366"/>
+<polyline points="282,366 282,382 20,382 20,170 162,170"/><polygon class="flow-arrow" points="162,170 154,173.2 154,166.8" fill="#3a3a36"/>
+<polyline points="402,170 544,170 544,398 282,398"/>
+<polyline points="282,398 282,424"/>
+<polyline points="282,464 282,490"/>
+</g>
+<g class="flow-blocks" fill="#1d1d1b" text-anchor="middle" dominant-baseline="central">
+<g class="flow-block" data-id="start" data-kind="terminator"><title>sum(n) — строка 1</title><g class="flow-shape" fill="#ffffff" stroke="#3a3a36" stroke-width="1.4"><rect x="182" y="20" width="200" height="36" rx="18"/></g><text x="282" y="38">sum(n)</text></g>
+<g class="flow-block" data-id="body/0" data-kind="decl"><title>s := 0 — строка 2</title><g class="flow-shape" fill="#ffffff" stroke="#3a3a36" stroke-width="1.4"><rect x="182" y="82" width="200" height="40" rx="0"/></g><text x="282" y="102">s := 0</text></g>
+<g class="flow-block" data-id="body/1" data-kind="for"><title>i := 1, n — строки 3–7</title><g class="flow-shape" fill="#ffffff" stroke="#3a3a36" stroke-width="1.4"><polygon points="180,148 384,148 402,170 384,192 180,192 162,170"/></g><g class="flow-overline" stroke="#3a3a36" stroke-width="1.4"><line x1="285.9" y1="161.55" x2="317.1" y2="161.55"/></g><text x="282" y="170">i := 1, n</text></g>
+<g class="flow-block" data-id="body/1/body/0" data-kind="if"><title>i % 2 == 0 — строки 4–6</title><g class="flow-shape" fill="#ffffff" stroke="#3a3a36" stroke-width="1.4"><polygon points="282,218 402,246 282,274 162,246"/></g><text x="282" y="246">i % 2 == 0</text></g>
+<g class="flow-block" data-id="body/1/body/0/then/0" data-kind="process"><title>s := s + i — строка 5</title><g class="flow-shape" fill="#ffffff" stroke="#3a3a36" stroke-width="1.4"><rect x="322" y="300" width="200" height="40" rx="0"/></g><text x="422" y="320">s := s + i</text></g>
+<g class="flow-block" data-id="body/2" data-kind="io"><title>Вывод s — строка 8</title><g class="flow-shape" fill="#ffffff" stroke="#3a3a36" stroke-width="1.4"><polygon points="196,424 382,424 368,464 182,464"/></g><text x="282" y="444">Вывод s</text></g>
+<g class="flow-block" data-id="end" data-kind="terminator"><title>Возврат s — строки 9–10</title><g class="flow-shape" fill="#ffffff" stroke="#3a3a36" stroke-width="1.4"><rect x="182" y="490" width="200" height="36" rx="18"/></g><text x="282" y="508">Возврат s</text></g>
+</g>
+<g class="flow-labels" fill="#6b6b66" font-size="11">
+<text x="410" y="238" text-anchor="start">+</text>
+<text x="154" y="238" text-anchor="end"></text>
+</g>
+<g class="flow-dots" fill="#3a3a36">
+</g>
+</svg>

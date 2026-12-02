@@ -1,4 +1,6 @@
-# flowgen
+# Flowgen
+
+![sum.c flowchart](docs/images/sum.svg)
 
 Генератор блок-схем алгоритмов по исходному коду на языке C:
 
