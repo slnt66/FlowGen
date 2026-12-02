@@ -1,0 +1,195 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "loops.c",
+  "functions": [
+    {
+      "name": "collatz_steps",
+      "signature": "int collatz_steps(int n)",
+      "line": 8,
+      "end_line": 21,
+      "status": "ok",
+      "return": "steps",
+      "return_line": 20,
+      "start_label": "collatz_steps(n)",
+      "return_label": "steps",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 10,
+          "end_line": 10,
+          "text": "int steps = 0;",
+          "label": "steps := 0"
+        },
+        {
+          "kind": "while",
+          "line": 12,
+          "end_line": 19,
+          "cond": "n != 1",
+          "body": [
+            {
+              "kind": "if",
+              "line": 14,
+              "end_line": 17,
+              "cond": "n % 2 == 0",
+              "then": [
+                {
+                  "kind": "process",
+                  "line": 15,
+                  "end_line": 15,
+                  "text": "n = n / 2;",
+                  "label": "n := n / 2"
+                }
+              ],
+              "else": [
+                {
+                  "kind": "process",
+                  "line": 17,
+                  "end_line": 17,
+                  "text": "n = 3 * n + 1;",
+                  "label": "n := 3 * n + 1"
+                }
+              ],
+              "label": "n mod 2 = 0"
+            },
+            {
+              "kind": "process",
+              "line": 18,
+              "end_line": 18,
+              "text": "steps++;",
+              "label": "steps := steps + 1"
+            }
+          ],
+          "label": "n ≠ 1"
+        }
+      ]
+    },
+    {
+      "name": "classify",
+      "signature": "void classify(int x)",
+      "line": 23,
+      "end_line": 32,
+      "status": "ok",
+      "return": null,
+      "start_label": "classify(x)",
+      "return_label": "ПУСТО",
+      "body": [
+        {
+          "kind": "if",
+          "line": 25,
+          "end_line": 31,
+          "cond": "x < 0",
+          "then": [
+            {
+              "kind": "io",
+              "line": 25,
+              "end_line": 25,
+              "text": "puts(\"отрицательное\");",
+              "label": "Вывод \"отрицательное\""
+            }
+          ],
+          "else": [
+            {
+              "kind": "if",
+              "line": 26,
+              "end_line": 31,
+              "cond": "x == 0",
+              "then": [
+                {
+                  "kind": "io",
+                  "line": 26,
+                  "end_line": 26,
+                  "text": "puts(\"ноль\");",
+                  "label": "Вывод \"ноль\""
+                }
+              ],
+              "else": [
+                {
+                  "kind": "decl",
+                  "line": 29,
+                  "end_line": 29,
+                  "text": "int big = x > LIMIT ? 1 : 0;"
+                },
+                {
+                  "kind": "io",
+                  "line": 30,
+                  "end_line": 30,
+                  "text": "printf(\"положительное, большое: %d\\n\", big);",
+                  "label": "Вывод \"положительное, большое:\", big"
+                }
+              ],
+              "label": "x = 0"
+            }
+          ],
+          "label": "x < 0"
+        }
+      ]
+    },
+    {
+      "name": "average",
+      "signature": "double average(const int *a, size_t n)",
+      "line": 34,
+      "end_line": 42,
+      "status": "ok",
+      "return": "n > 0 ? sum / n : 0",
+      "return_line": 41,
+      "start_label": "average(a, n)",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 36,
+          "end_line": 36,
+          "text": "double sum = 0;",
+          "label": "sum := 0"
+        },
+        {
+          "kind": "decl",
+          "line": 37,
+          "end_line": 37,
+          "text": "size_t i;",
+          "label": "i := 0"
+        },
+        {
+          "kind": "for",
+          "line": 39,
+          "end_line": 39,
+          "init": "i = 0",
+          "cond": "i < n",
+          "step": "i++",
+          "range": {
+            "var": "i",
+            "from": "0",
+            "to": "n - 1",
+            "step": "1"
+          },
+          "body": [
+            {
+              "kind": "process",
+              "line": 39,
+              "end_line": 39,
+              "text": "sum += a[i];",
+              "label": "sum := sum + a[i]"
+            }
+          ]
+        },
+        {
+          "kind": "process",
+          "line": 40,
+          "end_line": 40,
+          "text": "mysize_t count = n;",
+          "label": "count := n"
+        }
+      ]
+    },
+    {
+      "name": "read_all",
+      "signature": "void read_all(void)",
+      "line": 44,
+      "status": "error",
+      "error": {
+        "line": 52,
+        "message": "'break' не поддерживается: код должен быть структурным"
+      }
+    }
+  ]
+}

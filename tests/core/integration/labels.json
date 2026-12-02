@@ -1,0 +1,184 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "labels.c",
+  "functions": [
+    {
+      "name": "table",
+      "signature": "void table(int n)",
+      "line": 4,
+      "end_line": 20,
+      "status": "ok",
+      "return": null,
+      "return_line": 19,
+      "start_label": "table(n)",
+      "return_label": "ПУСТО",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 6,
+          "end_line": 6,
+          "text": "int a, b;",
+          "label": "a := 0, b := 0"
+        },
+        {
+          "kind": "io",
+          "line": 8,
+          "end_line": 8,
+          "text": "printf(\"Введите a и b: \");",
+          "label": "Вывод \"Введите a и b:\""
+        },
+        {
+          "kind": "io",
+          "line": 9,
+          "end_line": 9,
+          "text": "scanf(\"%d %d\", &a, &b);",
+          "label": "Ввод a, b"
+        },
+        {
+          "kind": "for",
+          "line": 10,
+          "end_line": 11,
+          "init": "int i = n",
+          "cond": "i >= 1",
+          "step": "i--",
+          "range": {
+            "var": "i",
+            "from": "n",
+            "to": "1",
+            "step": "-1"
+          },
+          "body": [
+            {
+              "kind": "io",
+              "line": 11,
+              "end_line": 11,
+              "text": "printf(\"%d * %d = %d\\n\", i, a, i * a);",
+              "label": "Вывод i, \"*\", a, \"=\", i * a"
+            }
+          ]
+        },
+        {
+          "kind": "for",
+          "line": 12,
+          "end_line": 13,
+          "init": "int k = 0",
+          "cond": "k < 10",
+          "step": "k += 2",
+          "range": {
+            "var": "k",
+            "from": "0",
+            "to": "9",
+            "step": "2"
+          },
+          "body": [
+            {
+              "kind": "process",
+              "line": 13,
+              "end_line": 13,
+              "text": "b *= k + 1;",
+              "label": "b := b * (k + 1)"
+            }
+          ]
+        },
+        {
+          "kind": "for",
+          "line": 14,
+          "end_line": 15,
+          "init": "int j = 1",
+          "cond": "j < n && b > 0",
+          "step": "j++",
+          "body": [
+            {
+              "kind": "process",
+              "line": 15,
+              "end_line": 15,
+              "text": "b /= 2;",
+              "label": "b := b / 2"
+            }
+          ]
+        },
+        {
+          "kind": "if",
+          "line": 16,
+          "end_line": 17,
+          "cond": "!(a == b) || a % 3 != 0",
+          "then": [
+            {
+              "kind": "io",
+              "line": 17,
+              "end_line": 17,
+              "text": "puts(\"разные\");",
+              "label": "Вывод \"разные\""
+            }
+          ],
+          "else": [],
+          "label": "не (a = b) или a mod 3 ≠ 0"
+        },
+        {
+          "kind": "process",
+          "line": 18,
+          "end_line": 18,
+          "text": "b <<= 1;"
+        }
+      ]
+    },
+    {
+      "name": "count_chars",
+      "signature": "int count_chars(FILE *f)",
+      "line": 22,
+      "end_line": 34,
+      "status": "ok",
+      "return": "count >= 0 && count <= 100",
+      "return_line": 33,
+      "start_label": "count_chars(f)",
+      "return_label": "count ≥ 0 и count ≤ 100",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 24,
+          "end_line": 24,
+          "text": "int count = 0;",
+          "label": "count := 0"
+        },
+        {
+          "kind": "io",
+          "line": 25,
+          "end_line": 25,
+          "text": "int c = fgetc(f);",
+          "label": "Ввод из f: c"
+        },
+        {
+          "kind": "while",
+          "line": 27,
+          "end_line": 31,
+          "cond": "c != EOF",
+          "body": [
+            {
+              "kind": "process",
+              "line": 29,
+              "end_line": 29,
+              "text": "count++;",
+              "label": "count := count + 1"
+            },
+            {
+              "kind": "io",
+              "line": 30,
+              "end_line": 30,
+              "text": "c = fgetc(f);",
+              "label": "Ввод из f: c"
+            }
+          ],
+          "label": "c ≠ EOF"
+        },
+        {
+          "kind": "io",
+          "line": 32,
+          "end_line": 32,
+          "text": "fprintf(f, \"Всего: %d\\n\", count);",
+          "label": "Вывод в f: \"Всего:\", count"
+        }
+      ]
+    }
+  ]
+}
