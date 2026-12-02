@@ -133,6 +133,44 @@ NodeKind classify_statement(const Token *first, const Token *last)
     return kind;
 }
 
+
+MemoryStatement classifier_memory_statement(const Token *first, const Token *last)
+{
+    static const char *const MEMORY_FUNCS[] = { "malloc", "calloc", "realloc", "free", NULL };
+    const Token *end   = statement_end(first, last);
+    const Token *right = checked_part(first, end);
+    const Token *written_rhs = right;
+    bool unwrap        = true;
+    MemoryStatement action = MEMORY_NONE;
+
+    while (right < end && unwrap && token_is(right, "("))
+    {
+        const Token *close = closing_paren(right, end);
+
+        if (close == end)
+        {
+            right++;
+            end--;
+        }
+        else if (close != NULL && is_type_span(right + 1, close))
+            right = close + 1;
+        else
+            unwrap = false;
+    }
+
+    if (right <= end && in_list(right, MEMORY_FUNCS) && is_whole_call(right, end))
+    {
+        bool declaration = written_rhs - first >= 3
+                           && written_rhs[-2].kind == TOK_IDENT
+                           && is_type_span(first, written_rhs - 2);
+
+        action = declaration && !token_is(right, "free")
+                 ? MEMORY_INITIALIZER
+                 : MEMORY_SKIP;
+    }
+    return action;
+}
+
 bool classifier_unknown_type(const Token *first, const Token *last)
 {
     return last > first
