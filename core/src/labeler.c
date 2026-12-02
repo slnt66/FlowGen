@@ -36,14 +36,18 @@ typedef struct
 
 static const Operator OPERATORS[] =
 {
-    { "==", "=",   false },
+    { "==", "==",   false },
     { "!=", "≠",   false },
     { "<=", "≤",   false },
     { ">=", "≥",   false },
-    { "&&", "и",   true  },
-    { "||", "или", true  },
-    { "!",  "не",  true  },
-    { "%",  "mod", true  }
+    { "&&", "&&",   false  },
+    { "", "", false  },
+    { "!",  "!",  false  },
+    { "%",  "%", false  }
+    // { "&&", "и",   true  },
+    // { "||", "или", true  },
+    // { "!",  "не",  true  },
+    // { "%",  "mod", true  }
 };
 
 // NULL в UPDATE_SIGNS означает отказ
