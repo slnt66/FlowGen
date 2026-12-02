@@ -1,0 +1,65 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "while.c",
+  "functions": [
+    {
+      "name": "countdown",
+      "signature": "void countdown(int n)",
+      "line": 1,
+      "end_line": 7,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "while",
+          "line": 2,
+          "end_line": 5,
+          "cond": "n > 0",
+          "body": [
+            {
+              "kind": "io",
+              "line": 3,
+              "end_line": 3,
+              "text": "printf(\"%d\\n\", n);",
+              "label": "Вывод n"
+            },
+            {
+              "kind": "process",
+              "line": 4,
+              "end_line": 4,
+              "text": "n--;",
+              "label": "n := n - 1"
+            }
+          ],
+          "label": "n > 0"
+        },
+        {
+          "kind": "io",
+          "line": 6,
+          "end_line": 6,
+          "text": "puts(\"go\");",
+          "label": "Вывод \"go\""
+        }
+      ]
+    },
+    {
+      "name": "spin",
+      "signature": "void spin(int *flag)",
+      "line": 9,
+      "end_line": 11,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "while",
+          "line": 10,
+          "end_line": 10,
+          "cond": "*flag == 0",
+          "body": [],
+          "label": "*flag = 0"
+        }
+      ]
+    }
+  ]
+}

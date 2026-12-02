@@ -1,0 +1,76 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "sum.c",
+  "functions": [
+    {
+      "name": "sum",
+      "signature": "int sum(int n)",
+      "line": 1,
+      "end_line": 10,
+      "status": "ok",
+      "return": "s",
+      "return_line": 9,
+      "return_label": "s",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 2,
+          "end_line": 2,
+          "text": "int s = 0;",
+          "label": "s := 0"
+        },
+        {
+          "kind": "for",
+          "line": 3,
+          "end_line": 7,
+          "init": "int i = 1",
+          "cond": "i <= n",
+          "step": "i++",
+          "range": {
+            "var": "i",
+            "from": "1",
+            "to": "n",
+            "step": "1"
+          },
+          "body": [
+            {
+              "kind": "if",
+              "line": 4,
+              "end_line": 6,
+              "cond": "i % 2 == 0",
+              "then": [
+                {
+                  "kind": "process",
+                  "line": 5,
+                  "end_line": 5,
+                  "text": "s += i;",
+                  "label": "s := s + i"
+                }
+              ],
+              "else": [],
+              "label": "i mod 2 = 0"
+            }
+          ]
+        },
+        {
+          "kind": "io",
+          "line": 8,
+          "end_line": 8,
+          "text": "printf(\"%d\\n\", s);",
+          "label": "Вывод s"
+        }
+      ]
+    },
+    {
+      "name": "find",
+      "signature": "int find(int x)",
+      "line": 12,
+      "status": "error",
+      "error": {
+        "line": 13,
+        "message": "конструкция 'do-while' пока не поддерживается"
+      }
+    }
+  ]
+}

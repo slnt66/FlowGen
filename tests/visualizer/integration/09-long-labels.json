@@ -1,0 +1,94 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "long.c",
+  "functions": [
+    {
+      "name": "very_long_function_name_for_testing_the_terminator_wrapping",
+      "signature": "unsigned long very_long_function_name_for_testing_the_terminator_wrapping(const char *first_argument, unsigned long second_argument)",
+      "line": 1,
+      "end_line": 15,
+      "status": "ok",
+      "return": "accumulated_value_with_a_long_name + second_argument * correction_factor - 1",
+      "return_line": 14,
+      "return_label": "accumulated_value_with_a_long_name + second_argument * correction_factor - 1",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 2,
+          "end_line": 2,
+          "text": "unsigned long accumulated_value_with_a_long_name = initial_value_for_accumulation + second_argument * 3;",
+          "label": "accumulated_value_with_a_long_name := initial_value_for_accumulation + second_argument * 3"
+        },
+        {
+          "kind": "io",
+          "line": 3,
+          "end_line": 3,
+          "text": "printf(\"Результат вычисления: %lu, исходная строка: %s\\n\", accumulated_value_with_a_long_name, first_argument);",
+          "label": "Вывод \"Результат вычисления:\", accumulated_value_with_a_long_name, \", исходная строка:\", first_argument"
+        },
+        {
+          "kind": "process",
+          "line": 4,
+          "end_line": 4,
+          "text": "a_single_identifier_that_is_much_longer_than_one_line_of_any_block_can_hold_by_itself = 1;",
+          "label": "a_single_identifier_that_is_much_longer_than_one_line_of_any_block_can_hold_by_itself := 1"
+        },
+        {
+          "kind": "if",
+          "line": 5,
+          "end_line": 7,
+          "cond": "accumulated_value_with_a_long_name > threshold_value && first_argument[0] != '\\0' || force_flag",
+          "then": [
+            {
+              "kind": "call",
+              "line": 6,
+              "end_line": 6,
+              "text": "accumulated_value_with_a_long_name = recompute_with_extra_care(accumulated_value_with_a_long_name);",
+              "label": "accumulated_value_with_a_long_name := recompute_with_extra_care(accumulated_value_with_a_long_name)"
+            }
+          ],
+          "else": [],
+          "label": "accumulated_value_with_a_long_name > threshold_value и first_argument[0] ≠ '\\0' или force_flag"
+        },
+        {
+          "kind": "while",
+          "line": 8,
+          "end_line": 10,
+          "cond": "accumulated_value_with_a_long_name > 1000000 && iterations_left-- > 0",
+          "body": [
+            {
+              "kind": "process",
+              "line": 9,
+              "end_line": 9,
+              "text": "accumulated_value_with_a_long_name /= 10;",
+              "label": "accumulated_value_with_a_long_name := accumulated_value_with_a_long_name / 10"
+            }
+          ]
+        },
+        {
+          "kind": "for",
+          "line": 11,
+          "end_line": 13,
+          "init": "unsigned long index_value = 0",
+          "cond": "index_value < second_argument",
+          "step": "index_value += step_size",
+          "range": {
+            "var": "index_value",
+            "from": "0",
+            "to": "second_argument - 1",
+            "step": "step_size"
+          },
+          "body": [
+            {
+              "kind": "process",
+              "line": 12,
+              "end_line": 12,
+              "text": "x;"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

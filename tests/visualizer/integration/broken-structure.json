@@ -1,0 +1,221 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "broken.c",
+  "functions": [
+    {
+      "name": "good_before",
+      "signature": "void good_before(void)",
+      "line": 1,
+      "end_line": 3,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "process",
+          "line": 2,
+          "end_line": 2,
+          "text": "x = 1;",
+          "label": "x := 1"
+        }
+      ]
+    },
+    {
+      "name": "node_without_kind",
+      "signature": "void node_without_kind(void)",
+      "line": 4,
+      "end_line": 6,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "line": 5,
+          "end_line": 5,
+          "text": "x = 2;"
+        }
+      ]
+    },
+    {
+      "name": "then_not_array",
+      "signature": "void then_not_array(int x)",
+      "line": 8,
+      "end_line": 11,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "if",
+          "line": 9,
+          "end_line": 10,
+          "cond": "x",
+          "then": "oops",
+          "else": []
+        }
+      ]
+    },
+    {
+      "name": "ok_without_body",
+      "signature": "void ok_without_body(void)",
+      "line": 12,
+      "end_line": 13,
+      "status": "ok",
+      "return": null
+    },
+    {
+      "name": "error_without_message",
+      "signature": "int error_without_message(void)",
+      "line": 14,
+      "status": "error",
+      "error": {
+        "line": 15
+      }
+    },
+    "not an object",
+    {
+      "name": "deep_bad_field",
+      "signature": "void deep_bad_field(int n)",
+      "line": 17,
+      "end_line": 22,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "while",
+          "line": 18,
+          "end_line": 21,
+          "cond": "n",
+          "body": [
+            {
+              "kind": "for",
+              "line": 19,
+              "end_line": 21,
+              "init": "",
+              "cond": "n",
+              "step": "n--",
+              "body": [
+                {
+                  "kind": "io",
+                  "line": 20,
+                  "end_line": 20,
+                  "text": 42
+                }
+              ]
+            }
+          ],
+          "label": "n"
+        }
+      ]
+    },
+    {
+      "name": "range_without_to",
+      "signature": "void range_without_to(int n)",
+      "line": 24,
+      "end_line": 27,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "for",
+          "line": 25,
+          "end_line": 26,
+          "init": "int i = 0",
+          "cond": "i < n",
+          "step": "i++",
+          "range": {
+            "var": "i",
+            "from": "0",
+            "step": "1"
+          },
+          "body": [
+            {
+              "kind": "call",
+              "line": 26,
+              "end_line": 26,
+              "text": "f(i);",
+              "label": "f(i)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "label_not_string",
+      "signature": "void label_not_string(void)",
+      "line": 29,
+      "end_line": 31,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "process",
+          "line": 30,
+          "end_line": 30,
+          "text": "x = 3;",
+          "label": 3
+        }
+      ]
+    },
+    {
+      "name": "end_line_not_number",
+      "signature": "void end_line_not_number(void)",
+      "line": 33,
+      "end_line": 35,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "process",
+          "line": 34,
+          "end_line": "34",
+          "text": "x = 4;",
+          "label": "x := 4"
+        }
+      ]
+    },
+    {
+      "name": "return_label_not_string",
+      "signature": "int return_label_not_string(void)",
+      "line": 37,
+      "end_line": 39,
+      "status": "ok",
+      "return": "y",
+      "return_line": 38,
+      "return_label": null,
+      "body": []
+    },
+    {
+      "name": "missing_end_line",
+      "signature": "void missing_end_line(void)",
+      "line": 41,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "process",
+          "line": 42,
+          "text": "x = 5;",
+          "label": "x := 5"
+        }
+      ]
+    },
+    {
+      "name": "good_after",
+      "signature": "int good_after(void)",
+      "line": 45,
+      "end_line": 48,
+      "status": "ok",
+      "return": "y",
+      "return_line": 47,
+      "return_label": "y",
+      "body": [
+        {
+          "kind": "process",
+          "line": 46,
+          "end_line": 46,
+          "text": "y = 2;",
+          "label": "y := 2"
+        }
+      ]
+    }
+  ]
+}

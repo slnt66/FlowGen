@@ -1,0 +1,63 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "future.c",
+  "functions": [
+    {
+      "name": "future",
+      "signature": "int future(int x)",
+      "line": 1,
+      "end_line": 11,
+      "status": "ok",
+      "return": "y",
+      "return_line": 10,
+      "return_label": "y",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 2,
+          "end_line": 2,
+          "text": "int y = 0;",
+          "label": "y := 0"
+        },
+        {
+          "kind": "ternary",
+          "line": 3,
+          "end_line": 3,
+          "text": "y = x > 0 ? x : -x;"
+        },
+        {
+          "kind": "do_while",
+          "line": 4,
+          "end_line": 6,
+          "cond": "x > 0",
+          "body": [
+            {
+              "kind": "process",
+              "line": 5,
+              "end_line": 5,
+              "text": "x--;"
+            },
+            {
+              "garbage": true
+            }
+          ]
+        },
+        {
+          "kind": "switch",
+          "line": 7,
+          "end_line": 8,
+          "expr": "x",
+          "cases": []
+        },
+        {
+          "kind": "process",
+          "line": 9,
+          "end_line": 9,
+          "text": "y++;",
+          "label": "y := y + 1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "simple.c",
+  "functions": [
+    {
+      "name": "show",
+      "signature": "void show(int a, int b)",
+      "line": 1,
+      "end_line": 9,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "decl",
+          "line": 2,
+          "end_line": 2,
+          "text": "int x;",
+          "label": "Объявить x"
+        },
+        {
+          "kind": "decl",
+          "line": 3,
+          "end_line": 3,
+          "text": "int s = a + b;",
+          "label": "s := a + b"
+        },
+        {
+          "kind": "process",
+          "line": 4,
+          "end_line": 4,
+          "text": "s *= 2;",
+          "label": "s := s * 2"
+        },
+        {
+          "kind": "call",
+          "line": 5,
+          "end_line": 5,
+          "text": "x = compute(s);",
+          "label": "x := compute(s)"
+        },
+        {
+          "kind": "io",
+          "line": 6,
+          "end_line": 6,
+          "text": "printf(\"%d %d\\n\", s, x);",
+          "label": "Вывод s, x"
+        },
+        {
+          "kind": "io",
+          "line": 7,
+          "end_line": 7,
+          "text": "scanf(\"%d\", &x);",
+          "label": "Ввод x"
+        },
+        {
+          "kind": "call",
+          "line": 8,
+          "end_line": 8,
+          "text": "reset();",
+          "label": "reset()"
+        }
+      ]
+    },
+    {
+      "name": "inc",
+      "signature": "int inc(int x)",
+      "line": 11,
+      "end_line": 14,
+      "status": "ok",
+      "return": "x + 1",
+      "return_line": 13,
+      "return_label": "x + 1",
+      "body": [
+        {
+          "kind": "process",
+          "line": 12,
+          "end_line": 12,
+          "text": "x++;",
+          "label": "x := x + 1"
+        }
+      ]
+    }
+  ]
+}

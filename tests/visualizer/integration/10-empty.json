@@ -1,0 +1,27 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "empty.c",
+  "functions": [
+    {
+      "name": "nothing",
+      "signature": "void nothing(void)",
+      "line": 1,
+      "end_line": 2,
+      "status": "ok",
+      "return": null,
+      "body": []
+    },
+    {
+      "name": "zero",
+      "signature": "int zero(void)",
+      "line": 3,
+      "end_line": 5,
+      "status": "ok",
+      "return": "0",
+      "return_line": 4,
+      "return_label": "0",
+      "body": []
+    }
+  ]
+}

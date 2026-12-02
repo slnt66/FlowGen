@@ -1,0 +1,595 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "lab_05alt.c",
+  "functions": [
+    {
+      "name": "matrix_output",
+      "signature": "void matrix_output(int* matrix, char rows, char cols)",
+      "line": 7,
+      "end_line": 14,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "for",
+          "line": 8,
+          "end_line": 13,
+          "init": "size_t row = 0",
+          "cond": "row < rows",
+          "step": "row++",
+          "range": {
+            "var": "row",
+            "from": "0",
+            "to": "rows - 1",
+            "step": "1"
+          },
+          "body": [
+            {
+              "kind": "for",
+              "line": 9,
+              "end_line": 11,
+              "init": "size_t col = 0",
+              "cond": "col < cols",
+              "step": "col++",
+              "range": {
+                "var": "col",
+                "from": "0",
+                "to": "cols - 1",
+                "step": "1"
+              },
+              "body": [
+                {
+                  "kind": "io",
+                  "line": 10,
+                  "end_line": 10,
+                  "text": "printf(\"%d\\t\", matrix[row * cols + col]);",
+                  "label": "Вывод matrix[row * cols + col]"
+                }
+              ]
+            },
+            {
+              "kind": "io",
+              "line": 12,
+              "end_line": 12,
+              "text": "printf(\"\\n\");"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "matrix_multiply",
+      "signature": "void matrix_multiply(int* matrix_t, int* matrix, char rows, char cols, char* res)",
+      "line": 15,
+      "end_line": 34,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "call",
+          "line": 16,
+          "end_line": 16,
+          "text": "int* result = malloc(rows * rows * sizeof(int));"
+        },
+        {
+          "kind": "process",
+          "line": 17,
+          "end_line": 17,
+          "text": "*res = result == NULL;"
+        },
+        {
+          "kind": "if",
+          "line": 19,
+          "end_line": 31,
+          "cond": "!*res",
+          "then": [
+            {
+              "kind": "for",
+              "line": 20,
+              "end_line": 28,
+              "init": "size_t row_iter = 0",
+              "cond": "row_iter < rows",
+              "step": "row_iter++",
+              "range": {
+                "var": "row_iter",
+                "from": "0",
+                "to": "rows - 1",
+                "step": "1"
+              },
+              "body": [
+                {
+                  "kind": "for",
+                  "line": 21,
+                  "end_line": 27,
+                  "init": "size_t col_iter = 0",
+                  "cond": "col_iter < rows",
+                  "step": "col_iter++",
+                  "range": {
+                    "var": "col_iter",
+                    "from": "0",
+                    "to": "rows - 1",
+                    "step": "1"
+                  },
+                  "body": [
+                    {
+                      "kind": "decl",
+                      "line": 22,
+                      "end_line": 22,
+                      "text": "int sum = 0;",
+                      "label": "sum := 0"
+                    },
+                    {
+                      "kind": "for",
+                      "line": 23,
+                      "end_line": 25,
+                      "init": "size_t count = 0",
+                      "cond": "count < cols",
+                      "step": "count++",
+                      "range": {
+                        "var": "count",
+                        "from": "0",
+                        "to": "cols - 1",
+                        "step": "1"
+                      },
+                      "body": [
+                        {
+                          "kind": "process",
+                          "line": 24,
+                          "end_line": 24,
+                          "text": "sum += matrix[row_iter * cols + count] * matrix_t[count * rows + col_iter];",
+                          "label": "sum := sum + (matrix[row_iter * cols + count] * matrix_t[count * rows + col_iter])"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "process",
+                      "line": 26,
+                      "end_line": 26,
+                      "text": "result[row_iter * rows + col_iter] = sum;",
+                      "label": "result[row_iter * rows + col_iter] := sum"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "io",
+              "line": 29,
+              "end_line": 29,
+              "text": "printf(\"result:\\n\");",
+              "label": "Вывод \"result:\""
+            },
+            {
+              "kind": "call",
+              "line": 30,
+              "end_line": 30,
+              "text": "matrix_output(result, rows, rows);",
+              "label": "matrix_output(result, rows, rows)"
+            }
+          ],
+          "else": [],
+          "label": "не *res"
+        },
+        {
+          "kind": "call",
+          "line": 33,
+          "end_line": 33,
+          "text": "free(result);",
+          "label": "free(result)"
+        }
+      ]
+    },
+    {
+      "name": "martix_reverb",
+      "signature": "void martix_reverb(int* matrix, char rows, char cols, char *res)",
+      "line": 35,
+      "end_line": 52,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "call",
+          "line": 36,
+          "end_line": 36,
+          "text": "int* matrix_t = malloc(cols * rows * sizeof(int));"
+        },
+        {
+          "kind": "process",
+          "line": 37,
+          "end_line": 37,
+          "text": "*res = matrix_t == NULL;"
+        },
+        {
+          "kind": "if",
+          "line": 39,
+          "end_line": 49,
+          "cond": "!*res",
+          "then": [
+            {
+              "kind": "for",
+              "line": 40,
+              "end_line": 44,
+              "init": "size_t col_iter = 0",
+              "cond": "col_iter < cols",
+              "step": "col_iter++",
+              "range": {
+                "var": "col_iter",
+                "from": "0",
+                "to": "cols - 1",
+                "step": "1"
+              },
+              "body": [
+                {
+                  "kind": "for",
+                  "line": 41,
+                  "end_line": 43,
+                  "init": "size_t row_iter = 0",
+                  "cond": "row_iter < rows",
+                  "step": "row_iter++",
+                  "range": {
+                    "var": "row_iter",
+                    "from": "0",
+                    "to": "rows - 1",
+                    "step": "1"
+                  },
+                  "body": [
+                    {
+                      "kind": "process",
+                      "line": 42,
+                      "end_line": 42,
+                      "text": "matrix_t[col_iter * rows + row_iter] = matrix[row_iter * cols + col_iter];",
+                      "label": "matrix_t[col_iter * rows + row_iter] := matrix[row_iter * cols + col_iter]"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "io",
+              "line": 46,
+              "end_line": 46,
+              "text": "printf(\"transponent matrix:\\n\");",
+              "label": "Вывод \"transponent matrix:\""
+            },
+            {
+              "kind": "call",
+              "line": 47,
+              "end_line": 47,
+              "text": "matrix_output(matrix_t, cols, rows);",
+              "label": "matrix_output(matrix_t, cols, rows)"
+            },
+            {
+              "kind": "call",
+              "line": 48,
+              "end_line": 48,
+              "text": "matrix_multiply(matrix_t, matrix, rows, cols, res);",
+              "label": "matrix_multiply(matrix_t, matrix, rows, cols, res)"
+            }
+          ],
+          "else": [],
+          "label": "не *res"
+        },
+        {
+          "kind": "call",
+          "line": 51,
+          "end_line": 51,
+          "text": "free(matrix_t);",
+          "label": "free(matrix_t)"
+        }
+      ]
+    },
+    {
+      "name": "matrix_input",
+      "signature": "void matrix_input(int** matrix, char* rows, char* cols, char *res)",
+      "line": 53,
+      "end_line": 107,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "decl",
+          "line": 54,
+          "end_line": 54,
+          "text": "char flag = 0;",
+          "label": "flag := 0"
+        },
+        {
+          "kind": "decl",
+          "line": 55,
+          "end_line": 55,
+          "text": "char buffer[MAX_LEN];"
+        },
+        {
+          "kind": "decl",
+          "line": 56,
+          "end_line": 56,
+          "text": "char* token;"
+        },
+        {
+          "kind": "decl",
+          "line": 57,
+          "end_line": 57,
+          "text": "const char *delimiters = \" ,;\";"
+        },
+        {
+          "kind": "process",
+          "line": 59,
+          "end_line": 59,
+          "text": "*matrix = NULL;"
+        },
+        {
+          "kind": "process",
+          "line": 60,
+          "end_line": 60,
+          "text": "*res = 0;"
+        },
+        {
+          "kind": "io",
+          "line": 62,
+          "end_line": 62,
+          "text": "printf(\"Enter the stroke of numbers (\\\\ - end)\\n\");",
+          "label": "Вывод \"Enter the stroke of numbers (\\\\ - end)\""
+        },
+        {
+          "kind": "io",
+          "line": 63,
+          "end_line": 63,
+          "text": "fgets(buffer, sizeof(buffer), stdin);",
+          "label": "Ввод buffer"
+        },
+        {
+          "kind": "call",
+          "line": 64,
+          "end_line": 64,
+          "text": "token = strtok(buffer, delimiters);",
+          "label": "token := strtok(buffer, delimiters)"
+        },
+        {
+          "kind": "while",
+          "line": 66,
+          "end_line": 74,
+          "cond": "token != NULL && !*res",
+          "body": [
+            {
+              "kind": "process",
+              "line": 67,
+              "end_line": 67,
+              "text": "(*cols)++;"
+            },
+            {
+              "kind": "call",
+              "line": 68,
+              "end_line": 68,
+              "text": "*matrix = realloc(*matrix, (*cols) * sizeof(int));"
+            },
+            {
+              "kind": "process",
+              "line": 69,
+              "end_line": 69,
+              "text": "*res = *matrix == NULL;"
+            },
+            {
+              "kind": "if",
+              "line": 70,
+              "end_line": 73,
+              "cond": "!*res",
+              "then": [
+                {
+                  "kind": "call",
+                  "line": 71,
+                  "end_line": 71,
+                  "text": "(*matrix)[*cols - 1] = atoi(token);"
+                },
+                {
+                  "kind": "call",
+                  "line": 72,
+                  "end_line": 72,
+                  "text": "token = strtok(NULL, delimiters);",
+                  "label": "token := strtok(NULL, delimiters)"
+                }
+              ],
+              "else": [],
+              "label": "не *res"
+            }
+          ],
+          "label": "token ≠ NULL и не *res"
+        },
+        {
+          "kind": "process",
+          "line": 76,
+          "end_line": 76,
+          "text": "*rows = 1;"
+        },
+        {
+          "kind": "while",
+          "line": 78,
+          "end_line": 98,
+          "cond": "!flag",
+          "body": [
+            {
+              "kind": "io",
+              "line": 79,
+              "end_line": 79,
+              "text": "printf(\"Enter the stroke of numbers (\\\\ - end)\\n\");",
+              "label": "Вывод \"Enter the stroke of numbers (\\\\ - end)\""
+            },
+            {
+              "kind": "io",
+              "line": 80,
+              "end_line": 80,
+              "text": "fgets(buffer, sizeof(buffer), stdin);",
+              "label": "Ввод buffer"
+            },
+            {
+              "kind": "process",
+              "line": 82,
+              "end_line": 82,
+              "text": "flag = (buffer[0] == '\\\\');",
+              "label": "flag := (buffer[0] = '\\\\')"
+            },
+            {
+              "kind": "if",
+              "line": 84,
+              "end_line": 97,
+              "cond": "!flag && !*res",
+              "then": [
+                {
+                  "kind": "process",
+                  "line": 85,
+                  "end_line": 85,
+                  "text": "(*rows)++;"
+                },
+                {
+                  "kind": "call",
+                  "line": 86,
+                  "end_line": 86,
+                  "text": "*matrix = realloc(*matrix, (*rows) * (*cols) * sizeof(int));"
+                },
+                {
+                  "kind": "process",
+                  "line": 87,
+                  "end_line": 87,
+                  "text": "*res = (matrix == NULL);"
+                },
+                {
+                  "kind": "if",
+                  "line": 88,
+                  "end_line": 96,
+                  "cond": "!*res",
+                  "then": [
+                    {
+                      "kind": "call",
+                      "line": 89,
+                      "end_line": 89,
+                      "text": "token = strtok(buffer, delimiters);",
+                      "label": "token := strtok(buffer, delimiters)"
+                    },
+                    {
+                      "kind": "for",
+                      "line": 90,
+                      "end_line": 95,
+                      "init": "size_t count = 0",
+                      "cond": "count < (*cols)",
+                      "step": "count++",
+                      "range": {
+                        "var": "count",
+                        "from": "0",
+                        "to": "(*cols) - 1",
+                        "step": "1"
+                      },
+                      "body": [
+                        {
+                          "kind": "process",
+                          "line": 91,
+                          "end_line": 93,
+                          "text": "(*matrix)[(*rows-1) * (*cols) + count] = (token != NULL) ? atoi(token) : 0;"
+                        },
+                        {
+                          "kind": "call",
+                          "line": 94,
+                          "end_line": 94,
+                          "text": "token = strtok(NULL, delimiters);",
+                          "label": "token := strtok(NULL, delimiters)"
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [],
+                  "label": "не *res"
+                }
+              ],
+              "else": [],
+              "label": "не flag и не *res"
+            }
+          ],
+          "label": "не flag"
+        },
+        {
+          "kind": "if",
+          "line": 100,
+          "end_line": 104,
+          "cond": "!*res",
+          "then": [
+            {
+              "kind": "io",
+              "line": 101,
+              "end_line": 101,
+              "text": "printf(\"matrix:\\n\");",
+              "label": "Вывод \"matrix:\""
+            },
+            {
+              "kind": "call",
+              "line": 102,
+              "end_line": 102,
+              "text": "matrix_output(*matrix, *rows, *cols);",
+              "label": "matrix_output(*matrix, *rows, *cols)"
+            },
+            {
+              "kind": "call",
+              "line": 103,
+              "end_line": 103,
+              "text": "martix_reverb(*matrix, *rows, *cols, res);",
+              "label": "martix_reverb(*matrix, *rows, *cols, res)"
+            }
+          ],
+          "else": [],
+          "label": "не *res"
+        },
+        {
+          "kind": "call",
+          "line": 106,
+          "end_line": 106,
+          "text": "free(*matrix);",
+          "label": "free(*matrix)"
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "signature": "int main()",
+      "line": 109,
+      "end_line": 117,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "decl",
+          "line": 111,
+          "end_line": 111,
+          "text": "int* matrix;"
+        },
+        {
+          "kind": "decl",
+          "line": 112,
+          "end_line": 112,
+          "text": "char rows = 0, cols = 0, res;"
+        },
+        {
+          "kind": "call",
+          "line": 114,
+          "end_line": 114,
+          "text": "matrix_input(&matrix, &rows, &cols, &res);",
+          "label": "matrix_input(&matrix, &rows, &cols, &res)"
+        },
+        {
+          "kind": "if",
+          "line": 115,
+          "end_line": 115,
+          "cond": "res == 1",
+          "then": [
+            {
+              "kind": "io",
+              "line": 115,
+              "end_line": 115,
+              "text": "printf(\"Memory error\\n\");",
+              "label": "Вывод \"Memory error\""
+            }
+          ],
+          "else": [],
+          "label": "res = 1"
+        }
+      ]
+    }
+  ]
+}

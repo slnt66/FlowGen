@@ -1,0 +1,215 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "for.c",
+  "functions": [
+    {
+      "name": "sum_to",
+      "signature": "int sum_to(int n)",
+      "line": 1,
+      "end_line": 7,
+      "status": "ok",
+      "return": "s",
+      "return_line": 6,
+      "return_label": "s",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 2,
+          "end_line": 2,
+          "text": "int s = 0;",
+          "label": "s := 0"
+        },
+        {
+          "kind": "for",
+          "line": 3,
+          "end_line": 5,
+          "init": "int i = 1",
+          "cond": "i <= n",
+          "step": "i++",
+          "range": {
+            "var": "i",
+            "from": "1",
+            "to": "n",
+            "step": "1"
+          },
+          "body": [
+            {
+              "kind": "process",
+              "line": 4,
+              "end_line": 4,
+              "text": "s += i;",
+              "label": "s := s + i"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "forever",
+      "signature": "void forever(void)",
+      "line": 8,
+      "end_line": 12,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "for",
+          "line": 9,
+          "end_line": 11,
+          "init": "",
+          "cond": "",
+          "step": "",
+          "body": [
+            {
+              "kind": "call",
+              "line": 10,
+              "end_line": 10,
+              "text": "tick();",
+              "label": "tick()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "skip",
+      "signature": "void skip(int n)",
+      "line": 13,
+      "end_line": 16,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "decl",
+          "line": 14,
+          "end_line": 14,
+          "text": "int i;",
+          "label": "Объявить i"
+        },
+        {
+          "kind": "for",
+          "line": 15,
+          "end_line": 15,
+          "init": "i = 0",
+          "cond": "i < n",
+          "step": "i++",
+          "range": {
+            "var": "i",
+            "from": "0",
+            "to": "n - 1",
+            "step": "1"
+          },
+          "body": []
+        }
+      ]
+    },
+    {
+      "name": "evens",
+      "signature": "void evens(void)",
+      "line": 18,
+      "end_line": 23,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "decl",
+          "line": 19,
+          "end_line": 19,
+          "text": "int k;",
+          "label": "Объявить k"
+        },
+        {
+          "kind": "for",
+          "line": 20,
+          "end_line": 22,
+          "init": "k = 0",
+          "cond": "k < 10",
+          "step": "k += 2",
+          "range": {
+            "var": "k",
+            "from": "0",
+            "to": "9",
+            "step": "2"
+          },
+          "body": [
+            {
+              "kind": "io",
+              "line": 21,
+              "end_line": 21,
+              "text": "printf(\"%d\\n\", k);",
+              "label": "Вывод k"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "down",
+      "signature": "void down(int n)",
+      "line": 25,
+      "end_line": 29,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "for",
+          "line": 26,
+          "end_line": 28,
+          "init": "int i = n",
+          "cond": "i > 0",
+          "step": "i--",
+          "range": {
+            "var": "i",
+            "from": "n",
+            "to": "1",
+            "step": "-1"
+          },
+          "body": [
+            {
+              "kind": "call",
+              "line": 27,
+              "end_line": 27,
+              "text": "put(i);",
+              "label": "put(i)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "until_ok",
+      "signature": "void until_ok(int n, int ok)",
+      "line": 31,
+      "end_line": 36,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "decl",
+          "line": 32,
+          "end_line": 32,
+          "text": "int i;",
+          "label": "Объявить i"
+        },
+        {
+          "kind": "for",
+          "line": 33,
+          "end_line": 35,
+          "init": "i = 0",
+          "cond": "i < n && ok",
+          "step": "i++",
+          "body": [
+            {
+              "kind": "call",
+              "line": 34,
+              "end_line": 34,
+              "text": "ok = check(i);",
+              "label": "ok := check(i)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

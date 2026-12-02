@@ -1,0 +1,138 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "if.c",
+  "functions": [
+    {
+      "name": "only_then",
+      "signature": "void only_then(int x)",
+      "line": 1,
+      "end_line": 5,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "if",
+          "line": 2,
+          "end_line": 3,
+          "cond": "x > 0",
+          "then": [
+            {
+              "kind": "io",
+              "line": 3,
+              "end_line": 3,
+              "text": "puts(\"plus\");",
+              "label": "Вывод \"plus\""
+            }
+          ],
+          "else": [],
+          "label": "x > 0"
+        },
+        {
+          "kind": "process",
+          "line": 4,
+          "end_line": 4,
+          "text": "x = 0;",
+          "label": "x := 0"
+        }
+      ]
+    },
+    {
+      "name": "then_else",
+      "signature": "int then_else(int x)",
+      "line": 7,
+      "end_line": 16,
+      "status": "ok",
+      "return": "r",
+      "return_line": 15,
+      "return_label": "r",
+      "body": [
+        {
+          "kind": "decl",
+          "line": 8,
+          "end_line": 8,
+          "text": "int r;",
+          "label": "Объявить r"
+        },
+        {
+          "kind": "if",
+          "line": 9,
+          "end_line": 14,
+          "cond": "x % 2 == 0",
+          "then": [
+            {
+              "kind": "process",
+              "line": 10,
+              "end_line": 10,
+              "text": "r = 1;",
+              "label": "r := 1"
+            }
+          ],
+          "else": [
+            {
+              "kind": "process",
+              "line": 12,
+              "end_line": 12,
+              "text": "r = 0;",
+              "label": "r := 0"
+            },
+            {
+              "kind": "process",
+              "line": 13,
+              "end_line": 13,
+              "text": "x--;",
+              "label": "x := x - 1"
+            }
+          ],
+          "label": "x mod 2 = 0"
+        }
+      ]
+    },
+    {
+      "name": "empty_then",
+      "signature": "void empty_then(int x)",
+      "line": 17,
+      "end_line": 20,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "if",
+          "line": 18,
+          "end_line": 19,
+          "cond": "x == 0",
+          "then": [],
+          "else": [
+            {
+              "kind": "io",
+              "line": 19,
+              "end_line": 19,
+              "text": "puts(\"not zero\");",
+              "label": "Вывод \"not zero\""
+            }
+          ],
+          "label": "x = 0"
+        }
+      ]
+    },
+    {
+      "name": "both_empty",
+      "signature": "void both_empty(int x)",
+      "line": 22,
+      "end_line": 24,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "if",
+          "line": 23,
+          "end_line": 23,
+          "cond": "x",
+          "then": [],
+          "else": [],
+          "label": "x"
+        }
+      ]
+    }
+  ]
+}

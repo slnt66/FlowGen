@@ -1,0 +1,63 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "mixed.c",
+  "functions": [
+    {
+      "name": "first",
+      "signature": "void first(void)",
+      "line": 1,
+      "end_line": 3,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "call",
+          "line": 2,
+          "end_line": 2,
+          "text": "init();",
+          "label": "init()"
+        }
+      ]
+    },
+    {
+      "name": "find",
+      "signature": "int find(int x)",
+      "line": 5,
+      "status": "error",
+      "error": {
+        "line": 6,
+        "message": "конструкция 'do-while' пока не поддерживается"
+      }
+    },
+    {
+      "name": "loop_break",
+      "signature": "void loop_break(int n)",
+      "line": 10,
+      "status": "error",
+      "error": {
+        "line": 13,
+        "message": "'break' не поддерживается: код должен быть структурным"
+      }
+    },
+    {
+      "name": "last",
+      "signature": "int last(int a)",
+      "line": 17,
+      "end_line": 20,
+      "status": "ok",
+      "return": "a",
+      "return_line": 19,
+      "return_label": "a",
+      "body": [
+        {
+          "kind": "process",
+          "line": 18,
+          "end_line": 18,
+          "text": "a = a * 2;",
+          "label": "a := a * 2"
+        }
+      ]
+    }
+  ]
+}

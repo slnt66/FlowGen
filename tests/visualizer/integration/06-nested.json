@@ -1,0 +1,206 @@
+{
+  "format": "flowchart-ir",
+  "version": 2,
+  "source": "nested.c",
+  "functions": [
+    {
+      "name": "matrix",
+      "signature": "void matrix(int n)",
+      "line": 1,
+      "end_line": 15,
+      "status": "ok",
+      "return": null,
+      "body": [
+        {
+          "kind": "for",
+          "line": 2,
+          "end_line": 14,
+          "init": "int i = 0",
+          "cond": "i < n",
+          "step": "i++",
+          "range": {
+            "var": "i",
+            "from": "0",
+            "to": "n - 1",
+            "step": "1"
+          },
+          "body": [
+            {
+              "kind": "decl",
+              "line": 3,
+              "end_line": 3,
+              "text": "int j = 0;",
+              "label": "j := 0"
+            },
+            {
+              "kind": "while",
+              "line": 4,
+              "end_line": 12,
+              "cond": "j < n",
+              "body": [
+                {
+                  "kind": "for",
+                  "line": 5,
+                  "end_line": 10,
+                  "init": "int k = 0",
+                  "cond": "k < j",
+                  "step": "k++",
+                  "range": {
+                    "var": "k",
+                    "from": "0",
+                    "to": "j - 1",
+                    "step": "1"
+                  },
+                  "body": [
+                    {
+                      "kind": "if",
+                      "line": 6,
+                      "end_line": 10,
+                      "cond": "(i + j + k) % 3 == 0",
+                      "then": [
+                        {
+                          "kind": "io",
+                          "line": 7,
+                          "end_line": 7,
+                          "text": "printf(\"*\");",
+                          "label": "Вывод \"*\""
+                        }
+                      ],
+                      "else": [
+                        {
+                          "kind": "io",
+                          "line": 9,
+                          "end_line": 9,
+                          "text": "printf(\".\");",
+                          "label": "Вывод \".\""
+                        }
+                      ],
+                      "label": "(i + j + k) mod 3 = 0"
+                    }
+                  ]
+                },
+                {
+                  "kind": "process",
+                  "line": 11,
+                  "end_line": 11,
+                  "text": "j++;",
+                  "label": "j := j + 1"
+                }
+              ],
+              "label": "j < n"
+            },
+            {
+              "kind": "io",
+              "line": 13,
+              "end_line": 13,
+              "text": "putchar('\\n');"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "branches_with_loops",
+      "signature": "int branches_with_loops(int x)",
+      "line": 17,
+      "end_line": 32,
+      "status": "ok",
+      "return": "x",
+      "return_line": 31,
+      "return_label": "x",
+      "body": [
+        {
+          "kind": "if",
+          "line": 18,
+          "end_line": 26,
+          "cond": "x > 0",
+          "then": [
+            {
+              "kind": "while",
+              "line": 19,
+              "end_line": 20,
+              "cond": "x > 10",
+              "body": [
+                {
+                  "kind": "process",
+                  "line": 20,
+                  "end_line": 20,
+                  "text": "x /= 2;",
+                  "label": "x := x / 2"
+                }
+              ],
+              "label": "x > 10"
+            }
+          ],
+          "else": [
+            {
+              "kind": "for",
+              "line": 22,
+              "end_line": 25,
+              "init": "",
+              "cond": "x < 0",
+              "step": "x++",
+              "body": [
+                {
+                  "kind": "if",
+                  "line": 23,
+                  "end_line": 24,
+                  "cond": "x == -5",
+                  "then": [
+                    {
+                      "kind": "call",
+                      "line": 24,
+                      "end_line": 24,
+                      "text": "log_value(x);",
+                      "label": "log_value(x)"
+                    }
+                  ],
+                  "else": [],
+                  "label": "x = -5"
+                }
+              ]
+            }
+          ],
+          "label": "x > 0"
+        },
+        {
+          "kind": "if",
+          "line": 27,
+          "end_line": 30,
+          "cond": "x == 3",
+          "then": [
+            {
+              "kind": "if",
+              "line": 28,
+              "end_line": 30,
+              "cond": "x > 1",
+              "then": [
+                {
+                  "kind": "if",
+                  "line": 29,
+                  "end_line": 30,
+                  "cond": "x > 2",
+                  "then": [
+                    {
+                      "kind": "process",
+                      "line": 30,
+                      "end_line": 30,
+                      "text": "x = 0;",
+                      "label": "x := 0"
+                    }
+                  ],
+                  "else": [],
+                  "label": "x > 2"
+                }
+              ],
+              "else": [],
+              "label": "x > 1"
+            }
+          ],
+          "else": [],
+          "label": "x = 3"
+        }
+      ]
+    }
+  ]
+}
