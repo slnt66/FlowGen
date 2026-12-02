@@ -1,10 +1,14 @@
 # Flowgen
 
-![sum.c flowchart](docs/images/sum.svg)
+![main page](docs/images/mainpage.jpg)
+
+[![Скачать Flowgen для Windows](https://img.shields.io/badge/Download-Windows%20x64-2e7d32?style=for-the-badge)](https://github.com/slnt66/FlowGen/releases/download/v1.0.0/FlowGen-Setup-1.0.0.exe)
 
 Генератор блок-схем алгоритмов по исходному коду на языке C:
 
 `.c -> flowgen.exe(core) -> JSON -> visualizer -> svg/tex export`.
+
+![sum.c flowchart](docs/images/sum.svg)
 
 [Сборка/зависимости](#Сборка) · [Способы запуска](#способы-запуска) · [Устройство проекта](#устройство-проекта)· [Назначение модулей](#назначение-модулей)
 
